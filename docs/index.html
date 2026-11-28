@@ -1,0 +1,518 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Download MediaDown — Your Media. Your Way.</title>
+  <meta name="description" content="Download MediaDown APK for Android. Pure AMOLED media downloader with Smart Link Preview, Quality Selector, Carousel Slide Picker, Media Library, and built-in Media Toolbox." />
+  <meta name="theme-color" content="#000000" />
+  <meta property="og:title" content="Download MediaDown — Your Media. Your Way." />
+  <meta property="og:description" content="Free, open-source Android media downloader built with Kotlin, Jetpack Compose, yt-dlp, and FFmpeg." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://itsprofessorX.github.io/MediaDown/" />
+  <link rel="icon" type="image/png" href="assets/logo.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <!-- Subtle AMOLED Ambient Glow -->
+  <div class="amoled-glow" aria-hidden="true">
+    <div class="glow-spot glow-green"></div>
+    <div class="glow-spot glow-blue"></div>
+  </div>
+
+  <!-- Top Navigation -->
+  <header class="site-header" id="top">
+    <div class="container nav-inner">
+      <a href="#hero" class="brand" aria-label="MediaDown Home">
+        <img src="assets/logo.png" alt="MediaDown logo" class="brand-logo" width="34" height="34" />
+        <span class="brand-name">MediaDown</span>
+      </a>
+
+      <nav class="nav-links" aria-label="Primary navigation">
+        <a href="#about">About</a>
+        <a href="#features">Features</a>
+        <a href="#screenshots">Screenshots</a>
+        <a href="#install">Install</a>
+        <a href="#faq">FAQ</a>
+        <a href="#version">What's New</a>
+      </nav>
+
+      <div class="nav-actions">
+        <a href="https://github.com/itsprofessorX/MediaDown" target="_blank" rel="noopener noreferrer" class="btn-ghost" aria-label="GitHub Repository">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.56 0-.28-.01-1.02-.02-2-3.2.7-3.88-1.54-3.88-1.54-.52-1.33-1.28-1.69-1.28-1.69-1.05-.72.08-.71.08-.71 1.16.08 1.77 1.19 1.77 1.19 1.03 1.76 2.7 1.25 3.36.96.1-.75.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.68 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.78 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.83 1.19 3.09 0 4.41-2.69 5.39-5.25 5.67.41.36.78 1.06.78 2.14 0 1.54-.01 2.79-.01 3.17 0 .31.21.68.8.56A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z"/></svg>
+          <span>GitHub</span>
+        </a>
+        <a href="https://github.com/itsprofessorX/MediaDown/releases/latest/download/MediaDown.apk" class="btn-nav-dl">Download</a>
+        <button class="menu-toggle" id="menuToggle" aria-label="Toggle navigation menu" aria-expanded="false">
+          <span></span><span></span>
+        </button>
+      </div>
+    </div>
+
+    <div class="mobile-menu" id="mobileMenu" hidden>
+      <a href="#about">About</a>
+      <a href="#features">Features</a>
+      <a href="#screenshots">Screenshots</a>
+      <a href="#install">How to Install</a>
+      <a href="#faq">FAQ</a>
+      <a href="#version">What's New</a>
+      <a href="https://github.com/itsprofessorX/MediaDown" target="_blank" rel="noopener noreferrer">GitHub Repository</a>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- 1. Centered AMOLED Hero (Morphe-inspired) -->
+    <section id="hero" class="hero section">
+      <div class="container hero-center reveal">
+        <div class="hero-icon-wrap">
+          <img src="assets/logo.png" alt="MediaDown Android application icon" class="hero-app-icon" width="88" height="88" />
+        </div>
+
+        <div class="hero-pills">
+          <span class="pill pill-green">
+            <span class="pulse-dot" aria-hidden="true"></span>
+            Free &amp; Open Source
+          </span>
+          <span class="pill pill-blue" id="heroVersionBadge">v2.0 · Android 10+</span>
+        </div>
+
+        <h1 class="hero-title">Download <span class="gradient-text">MediaDown</span></h1>
+        <p class="hero-subtitle">Your Media. Your Way.</p>
+        <p class="hero-desc">
+          A clean, privacy-first Android media downloader built with Kotlin and Jetpack Compose. Preview links, pick your exact quality, select carousel slides, and manage everything on pure AMOLED black.
+        </p>
+
+        <div class="hero-actions">
+          <a
+            href="https://github.com/itsprofessorX/MediaDown/releases/latest/download/MediaDown.apk"
+            class="btn-primary"
+            data-download-btn
+          >
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.6 9.48l1.84-3.18c.16-.31.04-.69-.26-.85-.29-.15-.65-.06-.83.22l-1.88 3.24a11.46 11.46 0 0 0-8.94 0L5.65 5.67c-.19-.29-.55-.38-.84-.22-.3.16-.42.54-.26.85L6.4 9.48C3.3 11.25 1.28 14.44 1 18h22c-.28-3.56-2.3-6.75-5.4-8.52zM7 15.25a1.25 1.25 0 1 1 0-2.5 1.25 1.25 0 0 1 0 2.5zm10 0a1.25 1.25 0 1 1 0-2.5 1.25 1.25 0 0 1 0 2.5z"/></svg>
+            <span>Download MediaDown APK</span>
+            <span class="btn-arrow" aria-hidden="true">↓</span>
+          </a>
+          <a href="#install" class="btn-secondary">How to Install</a>
+        </div>
+
+        <div class="apk-meta-strip">
+          <span>Package: <strong>com.professorx.mediadl</strong></span>
+          <span class="sep" aria-hidden="true">·</span>
+          <span>Requires: <strong>Android 10+ (arm64-v8a)</strong></span>
+          <span class="sep" aria-hidden="true">·</span>
+          <span>APK Size: <strong id="apkSizeText">Latest GitHub Release</strong></span>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. About MediaDown -->
+    <section id="about" class="section">
+      <div class="container">
+        <div class="section-head center reveal">
+          <span class="eyebrow">About MediaDown</span>
+          <h2>Pure AMOLED, zero clutter</h2>
+          <p>Built from the ground up in Kotlin and Jetpack Compose for speed, privacy, and everyday reliability.</p>
+        </div>
+
+        <div class="bento-3">
+          <article class="amoled-card reveal">
+            <div class="card-icon icon-green" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+            </div>
+            <h3>Local-Only Privacy</h3>
+            <p>No accounts, no cloud tracking, and no automatic clipboard uploads. History and optional sessions stay strictly on your phone.</p>
+          </article>
+
+          <article class="amoled-card reveal">
+            <div class="card-icon icon-blue" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+            </div>
+            <h3>yt-dlp + FFmpeg Engine</h3>
+            <p>Powered by <code>youtubedl-android</code> and native Android media APIs for fast video/audio downloads and on-device conversion.</p>
+          </article>
+
+          <article class="amoled-card reveal">
+            <div class="card-icon icon-green" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="2" width="14" height="20" rx="2"/><line x1="12" y1="18" x2="12.01" y2="18"/></svg>
+            </div>
+            <h3>Single-Task Share Flow</h3>
+            <p>Share links straight from Instagram or any browser without creating duplicate tasks in your Android Recents screen.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. App Features (Interactive Platform Switcher like Morphe) -->
+    <section id="features" class="section">
+      <div class="container">
+        <div class="section-head center reveal">
+          <span class="eyebrow">App Features</span>
+          <h2>Powerful tools for every platform</h2>
+          <p>Switch between tabs to explore what MediaDown 2.0 supports out of the box.</p>
+        </div>
+
+        <div class="platform-tabs reveal" role="tablist" aria-label="Platform capabilities">
+          <button class="tab-btn is-active" role="tab" aria-selected="true" data-tab="core">Core Experience</button>
+          <button class="tab-btn" role="tab" aria-selected="false" data-tab="instagram">Instagram</button>
+          <button class="tab-btn" role="tab" aria-selected="false" data-tab="toolbox">Media Toolbox</button>
+        </div>
+
+        <!-- Tab 1: Core Experience -->
+        <div class="tab-panel is-active" id="panel-core" role="tabpanel">
+          <div class="bento-3">
+            <article class="amoled-card">
+              <h3>Smart Link Preview</h3>
+              <p>Inspects pasted links before downloading—showing thumbnail, title, creator, platform, duration, and 1-tap caption copy.</p>
+            </article>
+            <article class="amoled-card">
+              <h3>Quality Selector</h3>
+              <p>Choose from 144p to 4K, Original quality, MP4, WebM, MP3, or M4A with estimated file sizes.</p>
+            </article>
+            <article class="amoled-card">
+              <h3>Multi-Download Queue</h3>
+              <p>Pause, Resume, Cancel, Retry, and Delete individual downloads with live transfer speed and ETA.</p>
+            </article>
+            <article class="amoled-card">
+              <h3>Media Library</h3>
+              <p>Grid and List views, Photos/Videos/Audio/Favorites filters, search, sorting, and missing gallery file detection.</p>
+            </article>
+            <article class="amoled-card">
+              <h3>Clipboard &amp; Duplicate Check</h3>
+              <p>Offers a subtle paste preview when a supported link is copied and warns if you already saved that link.</p>
+            </article>
+            <article class="amoled-card">
+              <h3>Personalization &amp; Widget</h3>
+              <p>AMOLED Black, Dark, Light &amp; System themes, 5 accent colors, Dynamic Android colors, Predictive Back, and Home widget.</p>
+            </article>
+          </div>
+        </div>
+
+        <!-- Tab 2: Instagram -->
+        <div class="tab-panel" id="panel-instagram" role="tabpanel" hidden>
+          <div class="bento-3">
+            <article class="amoled-card">
+              <h3>Public Posts &amp; Reels</h3>
+              <p>Download public Instagram Reels, videos, and photos without logging in or importing cookies.</p>
+            </article>
+            <article class="amoled-card">
+              <h3>Carousel Slide Picker</h3>
+              <p>Preview multi-slide posts and select individual photos or videos—or download the entire carousel at once.</p>
+            </article>
+            <article class="amoled-card">
+              <h3>HD Profile Photos</h3>
+              <p>Paste any public Instagram profile link to preview and save the full-resolution profile picture.</p>
+            </article>
+            <article class="amoled-card">
+              <h3>Optional Private &amp; Stories</h3>
+              <p>Connect Instagram in-app or import <code>cookies.txt</code> only when downloading private posts, Stories, or Highlights.</p>
+            </article>
+            <article class="amoled-card">
+              <h3>1-Tap Audio Quick-Save</h3>
+              <p>Extract MP3 audio directly from any Instagram Reel right inside the Smart Link Preview card.</p>
+            </article>
+            <article class="amoled-card">
+              <h3>Single-Task Share</h3>
+              <p>Sharing multiple posts in a row from Instagram reuses your existing MediaDown window cleanly.</p>
+            </article>
+          </div>
+        </div>
+
+        <!-- Tab 3: Media Toolbox -->
+        <div class="tab-panel" id="panel-toolbox" role="tabpanel" hidden>
+          <div class="bento-3">
+            <article class="amoled-card">
+              <h3>Extract Audio</h3>
+              <p>Convert any downloaded video into MP3, M4A, OPUS, or WAV directly on your device.</p>
+            </article>
+            <article class="amoled-card">
+              <h3>Convert Audio Formats</h3>
+              <p>Switch existing audio files between MP3, M4A, OPUS, and WAV without leaving MediaDown.</p>
+            </article>
+            <article class="amoled-card">
+              <h3>Trim Audio &amp; Video</h3>
+              <p>Cut clips precisely using native Android <code>MediaExtractor</code> / <code>MediaMuxer</code> and FFmpeg.</p>
+            </article>
+            <article class="amoled-card">
+              <h3>Compress Video</h3>
+              <p>Reduce video file size with Balanced, Smaller, or Compact presets for faster sharing.</p>
+            </article>
+            <article class="amoled-card">
+              <h3>Extract Thumbnail</h3>
+              <p>Capture any video frame at a chosen timestamp and save it as a crisp JPG image.</p>
+            </article>
+            <article class="amoled-card">
+              <h3>Storage Dashboard</h3>
+              <p>Track total files, storage breakdown by media type, and clean up temporary cache files.</p>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. How MediaDown Works -->
+    <section id="how-it-works" class="section">
+      <div class="container">
+        <div class="section-head center reveal">
+          <span class="eyebrow">How MediaDown Works</span>
+          <h2>Simple, fast, and built for everyone</h2>
+        </div>
+
+        <div class="bento-4">
+          <div class="amoled-card reveal">
+            <span class="step-badge">01</span>
+            <h3>Download MediaDown</h3>
+            <p>Get the latest signed APK from GitHub Releases and install it on Android 10+.</p>
+          </div>
+          <div class="amoled-card reveal">
+            <span class="step-badge">02</span>
+            <h3>Paste or Share Link</h3>
+            <p>Share directly from Instagram, YouTube, or your browser, or paste from clipboard.</p>
+          </div>
+          <div class="amoled-card reveal">
+            <span class="step-badge">03</span>
+            <h3>Preview &amp; Pick</h3>
+            <p>Review thumbnail, slides, quality (144p–4K), and format (MP4, WebM, MP3, M4A).</p>
+          </div>
+          <div class="amoled-card reveal">
+            <span class="step-badge">04</span>
+            <h3>Save &amp; Manage</h3>
+            <p>Files save straight to your Gallery and Media Library for instant playback or editing.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. Screenshots Gallery -->
+    <section id="screenshots" class="section">
+      <div class="container">
+        <div class="section-head center reveal">
+          <span class="eyebrow">Screenshots Gallery</span>
+          <h2>Designed for pure AMOLED displays</h2>
+          <!-- <p>Drop your real app screenshots into <code>assets/screenshots/</code> to showcase them here automatically.</p> -->
+        </div>
+
+        <div class="bento-4">
+          <figure class="amoled-card screenshot-slot reveal" data-screenshot="assets/screenshots/home.png">
+            <div class="shot-frame">
+              <img src="assets/screenshots/home.png" alt="MediaDown Home screen screenshot" loading="lazy" />
+              <div class="shot-placeholder">
+                <span class="shot-tag">Home</span>
+                <p>Add <code>assets/screenshots/home.png</code></p>
+              </div>
+            </div>
+            <figcaption>One-Handed Home &amp; Preview</figcaption>
+          </figure>
+
+          <figure class="amoled-card screenshot-slot reveal" data-screenshot="assets/screenshots/downloads.png">
+            <div class="shot-frame">
+              <img src="assets/screenshots/downloads.png" alt="MediaDown Downloads queue screenshot" loading="lazy" />
+              <div class="shot-placeholder">
+                <span class="shot-tag">Downloads</span>
+                <p>Add <code>assets/screenshots/downloads.png</code></p>
+              </div>
+            </div>
+            <figcaption>Download Queue &amp; ETA</figcaption>
+          </figure>
+
+          <figure class="amoled-card screenshot-slot reveal" data-screenshot="assets/screenshots/library.png">
+            <div class="shot-frame">
+              <img src="assets/screenshots/library.png" alt="MediaDown Media Library screenshot" loading="lazy" />
+              <div class="shot-placeholder">
+                <span class="shot-tag">Library</span>
+                <p>Add <code>assets/screenshots/library.png</code></p>
+              </div>
+            </div>
+            <figcaption>Media Library &amp; Toolbox</figcaption>
+          </figure>
+
+          <figure class="amoled-card screenshot-slot reveal" data-screenshot="assets/screenshots/settings.png">
+            <div class="shot-frame">
+              <img src="assets/screenshots/settings.png" alt="MediaDown Settings screen screenshot" loading="lazy" />
+              <div class="shot-placeholder">
+                <span class="shot-tag">Settings</span>
+                <p>Add <code>assets/screenshots/settings.png</code></p>
+              </div>
+            </div>
+            <figcaption>Personalization &amp; Privacy</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. How to Install -->
+    <section id="install" class="section">
+      <div class="container">
+        <div class="section-head center reveal">
+          <span class="eyebrow">Installation Guide</span>
+          <h2>Install the APK in 4 steps</h2>
+        </div>
+
+        <div class="bento-4">
+          <div class="amoled-card reveal">
+            <span class="step-badge">Step 1</span>
+            <h3>Download APK</h3>
+            <p>Tap <strong>Download MediaDown APK</strong> to fetch <code>MediaDown.apk</code> from the latest GitHub Release.</p>
+          </div>
+          <div class="amoled-card reveal">
+            <span class="step-badge">Step 2</span>
+            <h3>Open File</h3>
+            <p>Tap the finished download notification or locate <code>MediaDown.apk</code> in your <strong>Downloads</strong> folder.</p>
+          </div>
+          <div class="amoled-card reveal">
+            <span class="step-badge">Step 3</span>
+            <h3>Allow Source</h3>
+            <p>When Android asks, enable <strong>Allow from this source</strong> for your browser or file manager.</p>
+          </div>
+          <div class="amoled-card reveal">
+            <span class="step-badge">Step 4</span>
+            <h3>Launch &amp; Use</h3>
+            <p>Tap <strong>Install</strong>, open MediaDown, and start downloading with zero account setup.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. FAQ -->
+    <section id="faq" class="section">
+      <div class="container faq-container">
+        <div class="section-head center reveal">
+          <span class="eyebrow">FAQ</span>
+          <h2>Frequently asked questions</h2>
+        </div>
+
+        <div class="faq-list">
+          <div class="amoled-card faq-item reveal">
+            <button class="faq-trigger" aria-expanded="false">
+              <span>Is MediaDown free and open source?</span>
+              <span class="faq-icon" aria-hidden="true">+</span>
+            </button>
+            <div class="faq-panel" hidden>
+              <p>Yes. MediaDown is 100% free and open source on GitHub with no ads, trackers, or paid tiers.</p>
+            </div>
+          </div>
+
+          <div class="amoled-card faq-item reveal">
+            <button class="faq-trigger" aria-expanded="false">
+              <span>Do I need Instagram cookies or login?</span>
+              <span class="faq-icon" aria-hidden="true">+</span>
+            </button>
+            <div class="faq-panel" hidden>
+              <p>Public posts, Reels, videos, and audio work without logging in. Optional Instagram login or cookie import is only required for private posts, Stories, Highlights, or when Instagram restricts anonymous access.</p>
+            </div>
+          </div>
+
+          <div class="amoled-card faq-item reveal">
+            <button class="faq-trigger" aria-expanded="false">
+              <span>Where are downloaded files saved?</span>
+              <span class="faq-icon" aria-hidden="true">+</span>
+            </button>
+            <div class="faq-panel" hidden>
+              <p>Files are saved via Android MediaStore into <code>Movies/MediaDown</code>, <code>Pictures/MediaDown</code>, and <code>Music/MediaDown</code> so they appear immediately in your Gallery and Media Library.</p>
+            </div>
+          </div>
+
+          <div class="amoled-card faq-item reveal">
+            <button class="faq-trigger" aria-expanded="false">
+              <span>Which Android devices are supported?</span>
+              <span class="faq-icon" aria-hidden="true">+</span>
+            </button>
+            <div class="faq-panel" hidden>
+              <p>MediaDown supports Android 10 (API 29) and above on 64-bit ARM devices (<code>arm64-v8a</code>).</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 8. Latest Version Information & Download CTA -->
+    <section id="version" class="section">
+      <div class="container">
+        <div class="amoled-card version-panel reveal">
+          <div class="version-header">
+            <div>
+              <span class="eyebrow">Latest Version Information</span>
+              <h2 id="releaseTitle">MediaDown 2.0</h2>
+              <p>Release details fetched live from GitHub Releases.</p>
+            </div>
+            <a href="https://github.com/itsprofessorX/MediaDown/releases" target="_blank" rel="noopener noreferrer" class="btn-secondary">All Releases ↗</a>
+          </div>
+
+          <div class="version-meta-grid">
+            <div class="v-meta">
+              <span class="v-label">Version Tag</span>
+              <strong id="releaseTag">v2.0</strong>
+            </div>
+            <div class="v-meta">
+              <span class="v-label">Published</span>
+              <strong id="releaseDate">Latest</strong>
+            </div>
+            <div class="v-meta">
+              <span class="v-label">APK Size</span>
+              <strong id="releaseSize">See Release</strong>
+            </div>
+            <div class="v-meta">
+              <span class="v-label">Compatibility</span>
+              <strong>Android 10+ · arm64-v8a</strong>
+            </div>
+          </div>
+
+          <div class="release-cta">
+            <a
+              href="https://github.com/itsprofessorX/MediaDown/releases/latest/download/MediaDown.apk"
+              class="btn-primary"
+              data-download-btn
+            >
+              <span>Download Latest APK</span>
+              <span class="btn-arrow" aria-hidden="true">↓</span>
+            </a>
+            <a href="https://github.com/itsprofessorX/MediaDown" target="_blank" rel="noopener noreferrer" class="btn-secondary">GitHub Repository</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- 9. Multi-Column AMOLED Footer (Morphe-inspired) -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-col-brand">
+          <div class="footer-brand">
+            <img src="assets/logo.png" alt="" width="30" height="30" />
+            <span>MediaDown</span>
+          </div>
+          <p class="footer-tagline">Your Media. Your Way. Open-source Android media downloader.</p>
+        </div>
+
+        <div class="footer-col">
+          <h4>Product</h4>
+          <a href="#hero">Home</a>
+          <a href="#features">Features</a>
+          <a href="#install">How to Install</a>
+          <a href="#version">What's New</a>
+        </div>
+
+        <div class="footer-col">
+          <h4>Resources</h4>
+          <a href="https://github.com/itsprofessorX/MediaDown" target="_blank" rel="noopener noreferrer">GitHub Repository</a>
+          <a href="https://github.com/itsprofessorX/MediaDown/releases/latest/download/MediaDown.apk">Download APK</a>
+          <a href="https://github.com/itsprofessorX/MediaDown/issues" target="_blank" rel="noopener noreferrer">Report an Issue</a>
+          <a href="#faq">FAQ</a>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <p>© MediaDown by ProfessorX. Open source and free forever.</p>
+        <a href="#top" class="back-top" aria-label="Back to top">↑</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
