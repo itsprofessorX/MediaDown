@@ -1,20 +1,18 @@
-name: Build APK and Create Release
+name: Build and Publish MediaDown
 
 on:
+  push:
+    tags:
+      - 'v*'
   workflow_dispatch:
     inputs:
-      version:
-        description: "Release version (e.g. 1.0.0)"
+      tag:
+        description: 'Release tag (e.g. v2.0)'
         required: true
-        default: "1.0.0"
-        type: string
+        default: 'v2.0'
 
 permissions:
   contents: write
-
-concurrency:
-  group: mediadown-release
-  cancel-in-progress: false
 
 jobs:
   build:
@@ -22,102 +20,33 @@ jobs:
     runs-on: ubuntu-latest
 
     steps:
-      # 1. Checkout repository
       - name: Checkout Repository
         uses: actions/checkout@v4
-        with:
-          fetch-depth: 0
 
-      # 2. Validate version
-      - name: Validate Version
-        env:
-          VERSION: ${{ inputs.version }}
-        run: |
-          if [[ ! "$VERSION" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]]; then
-            echo "Invalid version: $VERSION"
-            echo "Use format: 1.0.0"
-            exit 1
-          fi
-
-          echo "VERSION=$VERSION" >> "$GITHUB_ENV"
-          echo "TAG=v$VERSION" >> "$GITHUB_ENV"
-
-      # 3. Setup Java
       - name: Setup Java
         uses: actions/setup-java@v4
         with:
           distribution: temurin
           java-version: '17'
 
-      # 4. Setup Android SDK
-      - name: Setup Android SDK
-        uses: android-actions/setup-android@v3
-
-      # 5. Setup Gradle
-      # This repository does not show a Gradle wrapper
-      # in its root directory, so use standalone Gradle.
       - name: Setup Gradle
         uses: gradle/actions/setup-gradle@v4
         with:
-          gradle-version: '8.9'
+          gradle-version: 8.9
 
-      # 6. Build APK
-      - name: Build Debug APK
-        run: |
-          gradle assembleDebug --no-daemon --stacktrace
+      - name: Build APK
+        run: gradle assembleDebug --no-daemon --stacktrace
 
-      # 7. Prepare APK
-      - name: Prepare APK
+      - name: Prepare MediaDown.apk
         run: |
           mkdir -p out
+          cp app/build/outputs/apk/debug/*.apk out/MediaDown.apk
+          ls -lh out
 
-          APK="app/build/outputs/apk/debug/app-debug.apk"
-
-          if [ ! -f "$APK" ]; then
-            echo "APK not found!"
-            find app/build/outputs/apk -type f || true
-            exit 1
-          fi
-
-          cp "$APK" "out/MediaDown-${VERSION}.apk"
-
-          ls -lh out/
-
-      # 8. Check whether tag already exists
-      - name: Check Existing Tag
-        run: |
-          if git ls-remote --exit-code --tags origin \
-            "refs/tags/$TAG" >/dev/null 2>&1; then
-            echo "Tag $TAG already exists!"
-            exit 1
-          fi
-
-      # 9. Create Git Tag
-      - name: Create Git Tag
-        run: |
-          git config user.name "github-actions[bot]"
-          git config user.email \
-            "41898282+github-actions[bot]@users.noreply.github.com"
-
-          git tag -a "$TAG" -m "MediaDown $TAG"
-          git push origin "$TAG"
-
-      # 10. Create GitHub Release
-      - name: Create GitHub Release
-        env:
-          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        run: |
-          gh release create "$TAG" \
-            "out/MediaDown-${VERSION}.apk" \
-            --title "MediaDown $TAG" \
-            --generate-notes
-
-      # 11. Build summary
-      - name: Build Summary
-        run: |
-          echo "## MediaDown Build Successful" >> "$GITHUB_STEP_SUMMARY"
-          echo "" >> "$GITHUB_STEP_SUMMARY"
-          echo "- Version: $VERSION" >> "$GITHUB_STEP_SUMMARY"
-          echo "- Tag: $TAG" >> "$GITHUB_STEP_SUMMARY"
-          echo "- APK: MediaDown-${VERSION}.apk" >> "$GITHUB_STEP_SUMMARY"
-          echo "- Release: https://github.com/${GITHUB_REPOSITORY}/releases/tag/${TAG}" >> "$GITHUB_STEP_SUMMARY"
+      - name: Publish GitHub Release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: ${{ github.event.inputs.tag || github.ref_name }}
+          name: MediaDown ${{ github.event.inputs.tag || github.ref_name }}
+          generate_release_notes: true
+          files: out/MediaDown.apk
