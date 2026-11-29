@@ -186,6 +186,15 @@ data class StorageSummary(
     val missingCount: Int = 0
 )
 
+data class AppUpdateInfo(
+    val latestTag: String,
+    val title: String,
+    val notes: String,
+    val apkDownloadUrl: String,
+    val releasePageUrl: String,
+    val isUpdateAvailable: Boolean
+)
+
 data class UserPreferences(
     val themeMode: AppThemeMode = AppThemeMode.AMOLED,
     val accentPreset: AccentPreset = AccentPreset.CORAL,
@@ -203,7 +212,8 @@ data class UserPreferences(
     val notifyComplete: Boolean = true,
     val notifyFailure: Boolean = true,
     val notifyProgress: Boolean = true,
-    val notifySound: Boolean = false
+    val notifySound: Boolean = false,
+    val onboardingDone: Boolean = false
 )
 
 fun formatBytes(bytes: Long): String {

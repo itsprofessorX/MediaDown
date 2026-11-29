@@ -62,6 +62,9 @@ class DlViewModel(private val app: Application) : AndroidViewModel(app) {
     var toolboxBusy by mutableStateOf(false)
     var toolboxMessage by mutableStateOf<String?>(null)
     var tempCacheBytes by mutableStateOf(0L)
+    var appUpdate by mutableStateOf<AppUpdateInfo?>(null)
+    var isCheckingAppUpdate by mutableStateOf(false)
+    var appUpdateMessage by mutableStateOf<String?>(null)
 
     private val cookies get() = File(app.filesDir, "cookies.txt")
     private val engineLock = Mutex()
@@ -96,6 +99,7 @@ class DlViewModel(private val app: Application) : AndroidViewModel(app) {
                     copy.forEach { enqueueUrl(it) }
                 }
                 updateEngine()
+                checkAppUpdate(silent = true)
             } catch (e: Throwable) {
                 status = "Engine failed to start: ${e.message}"
                 engine = "Engine error"
@@ -119,6 +123,41 @@ class DlViewModel(private val app: Application) : AndroidViewModel(app) {
         } catch (_: Throwable) {
             engine = "Engine ready"
             false
+        }
+    }
+
+    fun completeOnboarding() {
+        updatePreferences { it.copy(onboardingDone = true) }
+    }
+
+    fun replayOnboarding() {
+        updatePreferences { it.copy(onboardingDone = false) }
+    }
+
+    fun checkAppUpdate(silent: Boolean = false) {
+        if (isCheckingAppUpdate) return
+        isCheckingAppUpdate = true
+        if (!silent) appUpdateMessage = "Checking GitHub Releases…"
+        viewModelScope.launch(Dispatchers.IO) {
+            val currentVer = runCatching {
+                app.packageManager.getPackageInfo(app.packageName, 0).versionName ?: "2.0"
+            }.getOrDefault("2.0")
+            val res = UpdateChecker.checkLatest(currentVer)
+            withContext(Dispatchers.Main) {
+                isCheckingAppUpdate = false
+                res.onSuccess { info ->
+                    appUpdate = info
+                    appUpdateMessage = if (info.isUpdateAvailable) {
+                        "New version available: ${info.latestTag}"
+                    } else if (!silent) {
+                        "You're on the latest version ($currentVer)."
+                    } else null
+                }.onFailure { err ->
+                    if (!silent) {
+                        appUpdateMessage = "Couldn't check updates: ${err.message ?: "Network error"}"
+                    }
+                }
+            }
         }
     }
 
@@ -370,6 +409,7 @@ class DlViewModel(private val app: Application) : AndroidViewModel(app) {
                 System.currentTimeMillis() - lastUpdate > 10 * 60_000L
             ) {
                 updateEngine()
+                checkAppUpdate(silent = true)
             } else break
         }
 

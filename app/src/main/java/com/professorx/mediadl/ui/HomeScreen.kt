@@ -86,6 +86,7 @@ fun HomeScreen(
         if (clean != null) vm.history.firstOrNull { it.sourceUrl == clean } else null
     }
     var deleteCandidate by remember { mutableStateOf<SavedMedia?>(null) }
+    var playingIndex by remember { mutableStateOf<Int?>(null) }
 
     BackHandler(enabled = vm.currentPreview != null) {
         vm.clearPreview()
@@ -181,7 +182,7 @@ fun HomeScreen(
             } else {
                 val recent = vm.history.take(6)
                 itemsIndexed(recent, key = { _, item -> item.id }) { idx, item ->
-                    MinimalRowItem(onClick = { openSavedMedia(ctx, item) }) {
+                    MinimalRowItem(onClick = { playingIndex = idx }) {
                         Row(verticalAlignment = Alignment.CenterVertically) {
                             MediaThumbnail(
                                 uri = item.uri,
@@ -277,7 +278,10 @@ fun HomeScreen(
                         .padding(bottom = 8.dp)
                         .clip(RoundedCornerShape(12.dp))
                         .background(colors.surfaceElevated)
-                        .elasticClickable { openSavedMedia(ctx, duplicateMatch) }
+                        .elasticClickable {
+                        val idx = vm.history.indexOfFirst { it.id == duplicateMatch.id }
+                        if (idx >= 0) playingIndex = idx else openSavedMedia(ctx, duplicateMatch)
+                    }
                         .padding(horizontal = 12.dp, vertical = 8.dp),
                     verticalAlignment = Alignment.CenterVertically
                 ) {
@@ -401,6 +405,14 @@ fun HomeScreen(
                 )
             }
         }
+    }
+
+    playingIndex?.let { idx ->
+        InbuiltMediaPlayerDialog(
+            items = vm.history.take(6),
+            initialIndex = idx,
+            onDismiss = { playingIndex = null }
+        )
     }
 
     deleteCandidate?.let { item ->

@@ -65,6 +65,7 @@ import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.LifecycleEventObserver
 import androidx.lifecycle.compose.LocalLifecycleOwner
 import com.professorx.mediadl.ui.CelebrationBanner
+import com.professorx.mediadl.ui.OnboardingDialog
 import com.professorx.mediadl.ui.DownloadsScreen
 import com.professorx.mediadl.ui.HomeScreen
 import com.professorx.mediadl.ui.LibraryScreen
@@ -123,6 +124,7 @@ fun MediaDownApp(vm: DlViewModel) {
     val colors = LocalMediaColors.current
     val lifecycleOwner = LocalLifecycleOwner.current
     var settingsSheet by remember { mutableStateOf(SettingsSheet.NONE) }
+    var inSettingsSubPage by remember { mutableStateOf(false) }
 
     val cookiePicker = rememberLauncherForActivityResult(ActivityResultContracts.OpenDocument()) { u ->
         u?.let { vm.importCookies(it) }
@@ -134,7 +136,7 @@ fun MediaDownApp(vm: DlViewModel) {
         }
     }
 
-    BackHandler(enabled = vm.activeTab != NavTab.HOME) {
+    BackHandler(enabled = vm.activeTab != NavTab.HOME && !inSettingsSubPage) {
         settingsSheet = SettingsSheet.NONE
         vm.activeTab = NavTab.HOME
     }
@@ -162,11 +164,12 @@ fun MediaDownApp(vm: DlViewModel) {
             .statusBarsPadding(),
         containerColor = colors.background,
         bottomBar = {
-            FloatingPillBottomBar(
+            if (!inSettingsSubPage) FloatingPillBottomBar(
                 activeTab = vm.activeTab,
                 activeQueueCount = activeQueueCount,
                 onSelect = { tab ->
                     settingsSheet = SettingsSheet.NONE
+                    inSettingsSubPage = false
                     vm.activeTab = tab
                 }
             )
@@ -195,10 +198,15 @@ fun MediaDownApp(vm: DlViewModel) {
                     NavTab.SETTINGS -> SettingsScreen(
                         vm = vm,
                         initialSheet = settingsSheet,
+                        onSubPageChanged = { inSettingsSubPage = it },
                         onOpenInstagramLogin = { igLogin.launch(Intent(ctx, IgLoginActivity::class.java)) },
                         onPickCookiesFile = { cookiePicker.launch(arrayOf("text/*", "application/octet-stream")) }
                     )
                 }
+            }
+
+            if (!vm.prefs.onboardingDone) {
+                OnboardingDialog(onComplete = { vm.completeOnboarding() })
             }
 
             CelebrationBanner(

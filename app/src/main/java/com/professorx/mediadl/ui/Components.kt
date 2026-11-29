@@ -2,6 +2,7 @@ package com.professorx.mediadl.ui
 
 import android.content.Context
 import android.content.Intent
+import androidx.activity.compose.PredictiveBackHandler
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.animateContentSize
 import androidx.compose.animation.core.LinearEasing
@@ -32,9 +33,12 @@ import androidx.compose.foundation.layout.ColumnScope
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
@@ -81,6 +85,14 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import androidx.compose.foundation.pager.HorizontalPager
+import androidx.compose.foundation.pager.rememberPagerState
+import androidx.compose.material.icons.rounded.Share
+import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.window.Dialog
+import androidx.compose.ui.window.DialogProperties
+import kotlinx.coroutines.launch
 import com.professorx.mediadl.LinkPreview
 import com.professorx.mediadl.LocalMediaColors
 import com.professorx.mediadl.MediaKind
@@ -712,4 +724,144 @@ fun shareSavedMedia(ctx: Context, item: SavedMedia) {
             .addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
         ctx.startActivity(Intent.createChooser(i, "Share"))
     } catch (_: Exception) {}
+}
+
+
+private data class OnboardingPage(
+    val icon: ImageVector,
+    val badge: String,
+    val title: String,
+    val description: String
+)
+
+@Composable
+fun OnboardingDialog(
+    onComplete: () -> Unit
+) {
+    val colors = LocalMediaColors.current
+    val scope = rememberCoroutineScope()
+    val pages = remember {
+        listOf(
+            OnboardingPage(
+                icon = Icons.Rounded.Share,
+                badge = "STEP 01 · QUICK SHARE",
+                title = "Share-to-Download",
+                description = "Share any link from Instagram, YouTube, or your browser straight into MediaDown. Consecutive shares reuse one clean window without cluttering Recents."
+            ),
+            OnboardingPage(
+                icon = Icons.Rounded.AutoAwesome,
+                badge = "STEP 02 · SMART ASSISTANT",
+                title = "Smart Link Preview",
+                description = "Inspect thumbnails, captions, video quality (144p–4K), audio formats, and pick individual carousel slides before starting a download."
+            ),
+            OnboardingPage(
+                icon = Icons.Rounded.Lock,
+                badge = "STEP 03 · PRIVACY FIRST",
+                title = "Optional Instagram Login",
+                description = "Public posts, Reels, and audio work without logging in. Connect Instagram in Privacy Center only when downloading private posts, Stories, or Highlights."
+            )
+        )
+    }
+    val pagerState = rememberPagerState(pageCount = { pages.size })
+
+    Dialog(
+        onDismissRequest = onComplete,
+        properties = DialogProperties(usePlatformDefaultWidth = false)
+    ) {
+        PredictiveBackHandler(enabled = pagerState.currentPage > 0) { progressFlow ->
+            try {
+                progressFlow.collect { }
+                scope.launch { pagerState.animateScrollToPage((pagerState.currentPage - 1).coerceAtLeast(0)) }
+            } catch (_: Throwable) {}
+        }
+
+        Surface(
+            modifier = Modifier.fillMaxSize(),
+            color = colors.background
+        ) {
+            Column(
+                modifier = Modifier
+                    .fillMaxSize()
+                    .statusBarsPadding()
+                    .navigationBarsPadding()
+                    .padding(horizontal = 24.dp, vertical = 20.dp),
+                horizontalAlignment = Alignment.CenterHorizontally
+            ) {
+                Row(
+                    modifier = Modifier.fillMaxWidth(),
+                    horizontalArrangement = Arrangement.SpaceBetween,
+                    verticalAlignment = Alignment.CenterVertically
+                ) {
+                    Text("MediaDown 2.0", color = colors.textMuted, fontSize = 13.sp, fontWeight = FontWeight.SemiBold)
+                    TextButton(onClick = onComplete) {
+                        Text("Skip", color = colors.textMuted)
+                    }
+                }
+
+                HorizontalPager(
+                    state = pagerState,
+                    modifier = Modifier.weight(1f).fillMaxWidth()
+                ) { idx ->
+                    val page = pages[idx]
+                    Column(
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .clip(RoundedCornerShape(28.dp))
+                            .background(colors.surface)
+                            .border(1.dp, colors.border, RoundedCornerShape(28.dp))
+                            .padding(28.dp),
+                        horizontalAlignment = Alignment.CenterHorizontally,
+                        verticalArrangement = Arrangement.Center
+                    ) {
+                        Box(
+                            modifier = Modifier
+                                .size(84.dp)
+                                .clip(RoundedCornerShape(24.dp))
+                                .background(colors.surfaceElevated),
+                            contentAlignment = Alignment.Center
+                        ) {
+                            Icon(page.icon, contentDescription = null, tint = colors.accent, modifier = Modifier.size(38.dp))
+                        }
+                        Spacer(Modifier.height(22.dp))
+                        Text(page.badge, color = colors.accent, fontSize = 11.sp, fontWeight = FontWeight.Bold)
+                        Spacer(Modifier.height(10.dp))
+                        Text(page.title, color = colors.textPrimary, fontSize = 24.sp, fontWeight = FontWeight.Bold, textAlign = TextAlign.Center)
+                        Spacer(Modifier.height(12.dp))
+                        Text(page.description, color = colors.textMuted, fontSize = 14.sp, textAlign = TextAlign.Center)
+                    }
+                }
+
+                Spacer(Modifier.height(20.dp))
+                Row(
+                    horizontalArrangement = Arrangement.spacedBy(8.dp),
+                    verticalAlignment = Alignment.CenterVertically
+                ) {
+                    repeat(pages.size) { idx ->
+                        val active = pagerState.currentPage == idx
+                        Box(
+                            modifier = Modifier
+                                .height(7.dp)
+                                .width(if (active) 26.dp else 7.dp)
+                                .clip(CircleShape)
+                                .background(if (active) colors.accent else colors.border)
+                        )
+                    }
+                }
+
+                Spacer(Modifier.height(24.dp))
+                val isLast = pagerState.currentPage == pages.lastIndex
+                Button(
+                    onClick = {
+                        if (isLast) onComplete()
+                        else scope.launch { pagerState.animateScrollToPage(pagerState.currentPage + 1) }
+                    },
+                    modifier = Modifier.fillMaxWidth().height(54.dp),
+                    shape = RoundedCornerShape(18.dp),
+                    colors = ButtonDefaults.buttonColors(containerColor = colors.accent, contentColor = colors.onAccent)
+                ) {
+                    Text(if (isLast) "Get Started" else "Continue →", fontSize = 15.sp, fontWeight = FontWeight.Bold)
+                }
+            }
+        }
+    }
 }

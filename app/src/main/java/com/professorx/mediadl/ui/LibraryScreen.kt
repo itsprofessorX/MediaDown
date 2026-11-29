@@ -32,6 +32,7 @@ import androidx.compose.material.icons.rounded.Favorite
 import androidx.compose.material.icons.rounded.FavoriteBorder
 import androidx.compose.material.icons.rounded.GridView
 import androidx.compose.material.icons.rounded.PhotoLibrary
+import androidx.compose.material.icons.rounded.PlayArrow
 import androidx.compose.material.icons.rounded.Search
 import androidx.compose.material.icons.rounded.Share
 import androidx.compose.material.icons.rounded.ViewList
@@ -77,6 +78,7 @@ fun LibraryScreen(vm: DlViewModel) {
     var isGrid by remember { mutableStateOf(true) }
     var deleteCandidate by remember { mutableStateOf<SavedMedia?>(null) }
     var toolboxCandidate by remember { mutableStateOf<SavedMedia?>(null) }
+    var playingIndex by remember { mutableStateOf<Int?>(null) }
 
     LaunchedEffect(Unit) { vm.verifyGalleryFiles() }
 
@@ -114,7 +116,10 @@ fun LibraryScreen(vm: DlViewModel) {
         Row(modifier = Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
             Column(Modifier.weight(1f)) {
                 Text("Media Library", color = colors.textPrimary, fontSize = 24.sp, fontWeight = FontWeight.Bold)
-                Text("${filtered.size} item(s)", color = colors.textMuted, fontSize = 13.sp)
+                val vCount = filtered.count { it.kind == MediaKind.VIDEO || it.kind == MediaKind.REEL }
+                val pCount = filtered.count { it.kind == MediaKind.PHOTO || it.kind == MediaKind.CAROUSEL }
+                val aCount = filtered.count { it.kind == MediaKind.AUDIO }
+                Text("${filtered.size} items · $vCount videos · $pCount photos · $aCount audio", color = colors.textMuted, fontSize = 12.sp)
             }
             IconButton(onClick = { isGrid = !isGrid }) {
                 Icon(
@@ -208,7 +213,7 @@ fun LibraryScreen(vm: DlViewModel) {
                             .clip(RoundedCornerShape(16.dp))
                             .background(colors.surface)
                             .border(1.dp, colors.border, RoundedCornerShape(16.dp))
-                            .elasticClickable { openSavedMedia(ctx, item) }
+                            .elasticClickable { playingIndex = idx }
                             .padding(10.dp)
                     ) {
                         Box {
@@ -218,6 +223,23 @@ fun LibraryScreen(vm: DlViewModel) {
                                 exists = item.existsInGallery,
                                 modifier = Modifier.fillMaxWidth().aspectRatio(1.1f).clip(RoundedCornerShape(12.dp))
                             )
+                            if (item.kind == MediaKind.VIDEO || item.kind == MediaKind.REEL) {
+                                Box(
+                                    modifier = Modifier
+                                        .align(Alignment.Center)
+                                        .size(38.dp)
+                                        .clip(androidx.compose.foundation.shape.CircleShape)
+                                        .background(androidx.compose.ui.graphics.Color(0xAA000000)),
+                                    contentAlignment = Alignment.Center
+                                ) {
+                                    Icon(
+                                        Icons.Rounded.PlayArrow,
+                                        contentDescription = "Play",
+                                        tint = androidx.compose.ui.graphics.Color.White,
+                                        modifier = Modifier.size(22.dp)
+                                    )
+                                }
+                            }
                             IconButton(
                                 onClick = { vm.toggleFavorite(item.id) },
                                 modifier = Modifier.align(Alignment.TopEnd).size(32.dp)
@@ -258,7 +280,7 @@ fun LibraryScreen(vm: DlViewModel) {
                 contentPadding = PaddingValues(bottom = 20.dp)
             ) {
                 itemsIndexed(filtered, key = { _, item -> item.id }) { idx, item ->
-                    MinimalRowItem(onClick = { openSavedMedia(ctx, item) }) {
+                    MinimalRowItem(onClick = { playingIndex = idx }) {
                         Row(verticalAlignment = Alignment.CenterVertically) {
                             MediaThumbnail(
                                 uri = item.uri,
@@ -299,6 +321,14 @@ fun LibraryScreen(vm: DlViewModel) {
                 }
             }
         }
+    }
+
+    playingIndex?.let { idx ->
+        InbuiltMediaPlayerDialog(
+            items = filtered,
+            initialIndex = idx,
+            onDismiss = { playingIndex = null }
+        )
     }
 
     deleteCandidate?.let { item ->

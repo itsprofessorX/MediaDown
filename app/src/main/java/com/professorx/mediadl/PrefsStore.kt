@@ -25,7 +25,8 @@ class PrefsStore(context: Context) {
             notifyComplete = prefs.getBoolean("notify_complete", true),
             notifyFailure = prefs.getBoolean("notify_failure", true),
             notifyProgress = prefs.getBoolean("notify_progress", true),
-            notifySound = prefs.getBoolean("notify_sound", false)
+            notifySound = prefs.getBoolean("notify_sound", false),
+            onboardingDone = prefs.getBoolean("onboarding_done", false)
         )
     }
 
@@ -48,6 +49,7 @@ class PrefsStore(context: Context) {
             .putBoolean("notify_failure", p.notifyFailure)
             .putBoolean("notify_progress", p.notifyProgress)
             .putBoolean("notify_sound", p.notifySound)
+            .putBoolean("onboarding_done", p.onboardingDone)
             .apply()
     }
 
