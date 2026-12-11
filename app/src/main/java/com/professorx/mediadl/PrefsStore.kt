@@ -17,6 +17,7 @@ class PrefsStore(context: Context) {
             largeTextScale = prefs.getBoolean("large_text", false),
             autoShare = prefs.getBoolean("auto", false),
             smartFileNaming = prefs.getBoolean("smart_naming", true),
+            cropAlbumArtSquare = prefs.getBoolean("crop_album_art_square", true),
             defaultQuality = prefs.getString("default_quality", "1080p") ?: "1080p",
             defaultFormat = runCatching { OutputFormat.valueOf(prefs.getString("default_format", OutputFormat.MP4.name)!!) }.getOrDefault(OutputFormat.MP4),
             localOnlyHistory = prefs.getBoolean("local_only", true),
@@ -40,6 +41,7 @@ class PrefsStore(context: Context) {
             .putBoolean("large_text", p.largeTextScale)
             .putBoolean("auto", p.autoShare)
             .putBoolean("smart_naming", p.smartFileNaming)
+            .putBoolean("crop_album_art_square", p.cropAlbumArtSquare)
             .putString("default_quality", p.defaultQuality)
             .putString("default_format", p.defaultFormat.name)
             .putBoolean("local_only", p.localOnlyHistory)

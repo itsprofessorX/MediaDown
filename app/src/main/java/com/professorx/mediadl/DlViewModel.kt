@@ -523,6 +523,12 @@ class DlViewModel(private val app: Application) : AndroidViewModel(app) {
                 addOption("--embed-metadata")
                 addOption("--embed-thumbnail")
                 addOption("--convert-thumbnails", "jpg")
+                if (prefs.cropAlbumArtSquare) {
+                    addOption(
+                        "--ppa",
+                        "ThumbnailsConvertor+ffmpeg_o:-vf crop=min(iw\\\\,ih):min(iw\\\\,ih)"
+                    )
+                }
             } else {
                 addOption("-f", task.formatSelector)
                 if (task.format == OutputFormat.MP4) {

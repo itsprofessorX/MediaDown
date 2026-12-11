@@ -204,6 +204,7 @@ data class UserPreferences(
     val largeTextScale: Boolean = false,
     val autoShare: Boolean = false,
     val smartFileNaming: Boolean = true,
+    val cropAlbumArtSquare: Boolean = true,
     val defaultQuality: String = "1080p",
     val defaultFormat: OutputFormat = OutputFormat.MP4,
     val localOnlyHistory: Boolean = true,

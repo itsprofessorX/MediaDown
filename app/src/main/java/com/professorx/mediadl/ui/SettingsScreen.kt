@@ -357,6 +357,9 @@ fun SettingsScreen(
                                     ToggleRow("Smart file naming", vm.prefs.smartFileNaming) { v ->
                                         vm.updatePreferences { it.copy(smartFileNaming = v) }
                                     }
+                                    ToggleRow("Crop album art to 1:1 square", vm.prefs.cropAlbumArtSquare) { v ->
+                                        vm.updatePreferences { it.copy(cropAlbumArtSquare = v) }
+                                    }
                                     ToggleRow("Auto-download on Share", vm.prefs.autoShare) { v ->
                                         vm.updatePreferences { it.copy(autoShare = v) }
                                     }
